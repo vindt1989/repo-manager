@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "investigation_id": "inv-002-webhook-handlers",
+  "query": {
+    "strategy": "subgraph_query",
+    "targets": ["WebhookController"],
+    "depth": 2,
+    "relations": ["calls"]
+  },
+  "nodes": [],
+  "links": [],
+  "truncated": false,
+  "warnings": ["Target node 'WebhookController' not found in dependency graph"]
+}

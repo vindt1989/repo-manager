@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "repository_kind": "rest_api_server",
+  "systems": [],
+  "components": [
+    {
+      "claim_id": "claim-auth-controller",
+      "name": "Authentication controller",
+      "statement": "AuthController handles login, token refresh, and logout via Bearer JWT tokens",
+      "status": "observed",
+      "confidence": 0.92,
+      "evidence": [
+        "openapi.yaml paths /api/v1/auth/login, /api/v1/auth/refresh, /api/v1/auth/logout",
+        "src/main/java/com/example/auth/AuthController.java:14 @RestController @RequestMapping(\"/api/v1/auth\")"
+      ]
+    },
+    {
+      "claim_id": "claim-resource-crud",
+      "name": "Resource management",
+      "statement": "ResourceController provides full CRUD for resources with pagination support",
+      "status": "supported",
+      "confidence": 0.85,
+      "evidence": [
+        "openapi.yaml GET/POST /api/v1/resources, GET/PUT/DELETE /api/v1/resources/{id}"
+      ]
+    },
+    {
+      "claim_id": "claim-webhook-existence",
+      "name": "Webhook delivery",
+      "statement": "A webhook system may exist for event notification but no controller was found in the graph",
+      "status": "hypothesis",
+      "confidence": 0.3,
+      "evidence": [
+        "openapi.yaml POST /api/v1/webhooks mentioned but no implementation file found"
+      ]
+    }
+  ],
+  "public_surfaces": [
+    {
+      "claim_id": "claim-rest-surface",
+      "name": "REST API",
+      "statement": "Exposes a REST API documented via OpenAPI 3.0 at openapi.yaml with 38 endpoints",
+      "status": "observed",
+      "confidence": 0.97,
+      "evidence": [
+        "openapi.yaml found at root (38 paths)",
+        "SpringDocAutoConfiguration detected in pom.xml"
+      ]
+    }
+  ],
+  "functional_areas": [
+    {
+      "claim_id": "claim-auth-area",
+      "name": "Authentication & Authorization",
+      "statement": "JWT-based session management for API consumers",
+      "status": "observed",
+      "confidence": 0.92,
+      "evidence": [
+        "openapi.yaml securitySchemes.bearerAuth type: http, scheme: bearer",
+        "src/main/java/com/example/auth/AuthController.java"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "claim_id": "claim-login-flow",
+      "name": "Login and token refresh flow",
+      "statement": "Integrators POST credentials to /api/v1/auth/login, receive a JWT, then refresh via /api/v1/auth/refresh before expiry",
+      "status": "supported",
+      "confidence": 0.85,
+      "evidence": [
+        "openapi.yaml login and refresh endpoints",
+        "src/test/java/AuthControllerTest.java testLoginAndRefresh"
+      ]
+    }
+  ],
+  "data_concepts": [],
+  "external_dependencies": [],
+  "open_questions": [
+    "Is the webhook endpoint fully implemented or a placeholder?",
+    "What is the token expiry duration for JWT tokens?"
+  ],
+  "evidence_coverage": {
+    "authentication": 0.92,
+    "resources": 0.85,
+    "webhooks": 0.30
+  }
+}

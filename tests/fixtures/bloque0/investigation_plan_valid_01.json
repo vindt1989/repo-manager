@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "iteration": 1,
+  "investigations": [
+    {
+      "investigation_id": "inv-auth-flow",
+      "question": "What is the primary authentication mechanism and which endpoints enforce it?",
+      "strategy": "subgraph_query",
+      "targets": ["endpoint:POST /api/v1/authentication"],
+      "depth": 3,
+      "relations": ["calls", "references"]
+    },
+    {
+      "investigation_id": "inv-loan-credit-boundary",
+      "question": "Are the loan and credit modules separate bounded contexts or the same product?",
+      "strategy": "compare_modules",
+      "targets": ["fineract-loan", "fineract-credit"],
+      "depth": 2
+    },
+    {
+      "investigation_id": "inv-openapi-spec",
+      "question": "What is the full list of public endpoints declared in the OpenAPI spec?",
+      "strategy": "inspect_files",
+      "targets": ["src/main/resources/openapi.json"],
+      "depth": 1
+    }
+  ]
+}

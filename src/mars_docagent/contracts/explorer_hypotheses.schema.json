@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo-manager.local/contracts/explorer_hypotheses-1.0.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "repository_kind", "possible_products", "possible_components", "public_surfaces", "files_to_inspect_next", "questions", "risks"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "repository_kind": {"$ref": "#/$defs/hypothesis"},
+    "possible_products": {"type": "array", "items": {"$ref": "#/$defs/namedHypothesis"}},
+    "possible_components": {"type": "array", "items": {"$ref": "#/$defs/namedHypothesis"}},
+    "public_surfaces": {"type": "array", "items": {"$ref": "#/$defs/namedHypothesis"}},
+    "files_to_inspect_next": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "questions": {"type": "array", "items": {"type": "string"}},
+    "risks": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hypothesis", "confidence", "evidence"],
+      "properties": {
+        "hypothesis": {"type": "string", "minLength": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      }
+    },
+    "namedHypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "confidence", "evidence"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      }
+    }
+  }
+}

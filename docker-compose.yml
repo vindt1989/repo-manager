@@ -1,0 +1,30 @@
+services:
+  repo-manager:
+    build:
+      context: .
+    image: repo-manager:1.0.0
+    ports:
+      - "127.0.0.1:8010:8010"
+    environment:
+      REPO_MANAGER_UI_HOST: "0.0.0.0"
+      REPO_MANAGER_UI_PORT: "8010"
+      REPO_MANAGER_VAULT_DIR: "/data/vault"
+      REPO_MANAGER_OPENROUTER_API_KEY: "${REPO_MANAGER_OPENROUTER_API_KEY:-}"
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
+      REPO_MANAGER_EXPLORER_MODEL: "${REPO_MANAGER_EXPLORER_MODEL:-openrouter/deepseek/deepseek-v4-flash}"
+      REPO_MANAGER_ANALYST_MODEL: "${REPO_MANAGER_ANALYST_MODEL:-openrouter/deepseek/deepseek-v4-flash}"
+      REPO_MANAGER_SLICER_MODEL: "${REPO_MANAGER_SLICER_MODEL:-openrouter/deepseek/deepseek-v4-flash}"
+      REPO_MANAGER_WRITER_MODEL: "${REPO_MANAGER_WRITER_MODEL:-openrouter/deepseek/deepseek-v4-flash}"
+      REPO_MANAGER_REVIEWER_MODEL: "${REPO_MANAGER_REVIEWER_MODEL:-openrouter/deepseek/deepseek-v4-flash}"
+      REPO_MANAGER_ESCALATION_MODEL: "${REPO_MANAGER_ESCALATION_MODEL:-openrouter/deepseek/deepseek-v4-pro}"
+    volumes:
+      - repo-manager-vault:/data/vault
+      - "${REPO_MANAGER_TARGET_ROOT:-.}:/workspace/target:ro"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8010/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  repo-manager-vault:

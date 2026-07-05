@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "unit_id": "unit-loan-lifecycle",
+  "coherence_ok": false,
+  "utility_score": 4,
+  "issues": [
+    {
+      "issue_id": "issue-contractual-001",
+      "category": "contractual",
+      "severity": "error",
+      "message": "Writer mentions endpoint POST /api/v1/loans/write-off but this endpoint_id is not in the context pack",
+      "evidence": ["Section text: 'Use POST /api/v1/loans/write-off to charge off delinquent loans'"]
+    },
+    {
+      "issue_id": "issue-contractual-002",
+      "category": "contractual",
+      "severity": "error",
+      "message": "Schema field 'loanStatus' described as required but it is not in the response schema evidence",
+      "evidence": ["Section text: 'The response always includes loanStatus (required)'"]
+    }
+  ],
+  "retry_needed": true
+}

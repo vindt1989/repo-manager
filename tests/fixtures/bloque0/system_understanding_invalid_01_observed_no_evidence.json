@@ -1,0 +1,23 @@
+{
+  "_invalid_reason": "claim-auth-jwt has status 'observed' but empty evidence array — violates our validation rule (not JSON Schema but code-level check in understanding.py)",
+  "schema_version": "1.0",
+  "repository_kind": "backend REST API",
+  "systems": [],
+  "components": [
+    {
+      "claim_id": "claim-auth-jwt",
+      "name": "Authentication",
+      "statement": "Uses JWT Bearer tokens",
+      "status": "observed",
+      "confidence": 0.92,
+      "evidence": []
+    }
+  ],
+  "public_surfaces": [],
+  "functional_areas": [],
+  "flows": [],
+  "data_concepts": [],
+  "external_dependencies": [],
+  "open_questions": [],
+  "evidence_coverage": {}
+}

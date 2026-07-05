@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repo-manager"
+version = "1.0.0"
+description = "Evidence-first repository API documentation manager."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "@vindt1989" }
+]
+dependencies = [
+  "flask>=3,<4",
+  "graphifyy>=0.8.43,<0.9",
+  "jsonschema>=4.23,<5",
+  "langgraph>=1.2.6,<2",
+  "langgraph-checkpoint-sqlite>=3.1,<4",
+  "litellm>=1.55,<2",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+]
+
+[project.scripts]
+repo-manager = "mars_docagent.cli:main"
+repo-manager-ui = "mars_docagent.web_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mars_docagent = ["web/*.html", "contracts/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

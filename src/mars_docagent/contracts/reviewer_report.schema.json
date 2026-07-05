@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo-manager.local/contracts/reviewer_report-1.0.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "unit_id", "coherence_ok", "utility_score", "issues", "retry_needed"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "unit_id": {"type": "string", "pattern": "^unit-[a-z0-9-]+$"},
+    "coherence_ok": {"type": "boolean"},
+    "utility_score": {"type": "integer", "minimum": 0, "maximum": 10},
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["issue_id", "category", "severity", "message"],
+        "properties": {
+          "issue_id": {"type": "string", "pattern": "^issue-[a-z0-9-]+$"},
+          "category": {"enum": ["contractual", "functional", "editorial"]},
+          "severity": {"enum": ["error", "warning"]},
+          "message": {"type": "string", "minLength": 1},
+          "evidence": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "retry_needed": {"type": "boolean"}
+  }
+}

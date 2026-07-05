@@ -1,0 +1,14 @@
+{
+  "_invalid_reason": "action 'execute_tests' is not in the allowed strategy enum for next_actions",
+  "schema_version": "1.0",
+  "iteration": 1,
+  "decision": "continue_analysis",
+  "documentation_readiness": 0.30,
+  "reasons": ["Need more information about authentication"],
+  "next_actions": [
+    {
+      "action": "execute_tests",
+      "target": "AuthTest.java"
+    }
+  ]
+}

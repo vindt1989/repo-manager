@@ -1,0 +1,69 @@
+{
+  "repo_fingerprint": {
+    "schema_version": "1.0",
+    "repository": {"name": "sample", "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "total_files": 2, "total_bytes": 100, "max_depth": 3},
+    "languages": {"java": 2},
+    "frameworks": ["jvm"],
+    "modules": ["root"],
+    "public_surfaces": [{"kind": "rest_api", "count": 1, "artifact": "api_inventory.json"}],
+    "evidence": ["pom.xml"],
+    "warnings": []
+  },
+  "explorer_hypotheses": {
+    "schema_version": "1.0",
+    "repository_kind": {"hypothesis": "backend application", "confidence": 0.8, "evidence": ["pom.xml"]},
+    "possible_products": [{"name": "sample service", "confidence": 0.6, "evidence": ["src/Api.java"]}],
+    "possible_components": [],
+    "public_surfaces": [{"name": "REST API", "confidence": 0.9, "evidence": ["api_inventory.json"]}],
+    "files_to_inspect_next": ["src/Api.java"],
+    "questions": [],
+    "risks": []
+  },
+  "investigation_plan": {
+    "schema_version": "1.0",
+    "iteration": 1,
+    "investigations": [{"investigation_id": "inv-api-flow", "question": "What does the API call?", "strategy": "subgraph_query", "targets": ["endpoint:abc"], "depth": 2, "relations": ["calls"]}]
+  },
+  "subgraph_result": {
+    "schema_version": "1.0",
+    "investigation_id": "inv-api-flow",
+    "query": {"depth": 2},
+    "nodes": [{"id": "endpoint:abc", "type": "endpoint"}],
+    "links": [],
+    "truncated": false,
+    "warnings": ["query_returned_no_links"]
+  },
+  "system_understanding": {
+    "schema_version": "1.0",
+    "repository_kind": "backend application",
+    "systems": [],
+    "components": [{"claim_id": "claim-api", "name": "API", "statement": "Exposes an API", "status": "observed", "confidence": 1.0, "evidence": ["api_inventory.json"]}],
+    "public_surfaces": [],
+    "functional_areas": [],
+    "flows": [],
+    "data_concepts": [],
+    "external_dependencies": [],
+    "open_questions": [],
+    "evidence_coverage": {"api": 1.0}
+  },
+  "analyst_checkpoint": {
+    "schema_version": "1.0",
+    "iteration": 1,
+    "decision": "ready",
+    "documentation_readiness": 0.8,
+    "reasons": ["Public surface is supported"],
+    "next_actions": []
+  },
+  "documentation_units": {
+    "schema_version": "1.0",
+    "units": [{"unit_id": "unit-items", "name": "Items", "purpose": "Retrieve items", "ready_endpoint_ids": ["0123456789abcdef"], "partial_endpoint_ids": [], "components": ["Api"], "flows": ["retrieve"], "schemas_used": ["Item"], "open_questions": [], "readiness": "ready", "evidence_claim_ids": ["claim-api"]}]
+  },
+  "reviewer_report": {
+    "schema_version": "1.0",
+    "unit_id": "unit-items",
+    "coherence_ok": true,
+    "utility_score": 8,
+    "issues": [],
+    "retry_needed": false
+  }
+}

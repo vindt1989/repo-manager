@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo-manager.local/contracts/error-contract-1.0.schema.json",
+  "title": "Repo Manager 1.0 Error Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "endpoint_method",
+    "endpoint_path",
+    "handler_symbol_id",
+    "success_status",
+    "errors",
+    "evidence"
+  ],
+  "properties": {
+    "endpoint_method": {"type": "string", "minLength": 1},
+    "endpoint_path": {"type": "string", "minLength": 1},
+    "handler_symbol_id": {"type": "string", "minLength": 1},
+    "success_status": {"type": ["string", "null"]},
+    "errors": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/errorPath"}
+    },
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "unresolved_reasons": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "errorPath": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "exception_type",
+        "http_status",
+        "application_code",
+        "response_schema",
+        "condition",
+        "source_chain",
+        "status"
+      ],
+      "properties": {
+        "category": {
+          "enum": [
+            "authentication",
+            "authorization",
+            "validation",
+            "not_found",
+            "conflict",
+            "rate_limit",
+            "concurrency",
+            "server",
+            "endpoint_specific"
+          ]
+        },
+        "exception_type": {"type": ["string", "null"]},
+        "http_status": {"type": ["integer", "null"]},
+        "application_code": {"type": ["string", "null"]},
+        "response_schema": {"type": ["string", "null"]},
+        "condition": {"type": "string"},
+        "source_chain": {"type": "array", "items": {"type": "string"}},
+        "status": {"enum": ["observed", "supported"]}
+      }
+    }
+  }
+}

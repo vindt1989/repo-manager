@@ -1,0 +1,13 @@
+include README.md
+include INSTALL.md
+include ARCHITECTURE.md
+include SECURITY.md
+include LICENSE
+recursive-include src/mars_docagent/web *.html
+recursive-include src/mars_docagent/contracts *.json
+recursive-include semantic-frontends/java *.kts
+recursive-include semantic-frontends/java/gradle *
+include semantic-frontends/java/gradlew
+include semantic-frontends/java/gradlew.bat
+recursive-include semantic-frontends/java/src *.java
+

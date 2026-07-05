@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "repository_kind": {
+    "hypothesis": "backend REST API",
+    "confidence": 0.85,
+    "evidence": ["pom.xml detected at root", "controllers annotated with @RestController found in src/main/java"]
+  },
+  "possible_products": [
+    {
+      "name": "Loan Management Service",
+      "confidence": 0.72,
+      "evidence": ["directory fineract-loan/ contains LoanApiResource.java", "SQL migrations reference loans table"]
+    }
+  ],
+  "possible_components": [
+    {
+      "name": "Authentication Module",
+      "confidence": 0.80,
+      "evidence": ["SecurityConfig.java found", "JWT dependencies in pom.xml"]
+    },
+    {
+      "name": "Loan Lifecycle",
+      "confidence": 0.70,
+      "evidence": ["LoanApiResource.java", "LoanRepository.java", "loan-related migrations"]
+    }
+  ],
+  "public_surfaces": [
+    {
+      "name": "REST API",
+      "confidence": 0.85,
+      "evidence": ["@RestController annotations", "openapi.json at src/main/resources"]
+    }
+  ],
+  "files_to_inspect_next": [
+    "src/main/resources/openapi.json",
+    "fineract-loan/src/main/java/org/apache/fineract/loan/api/LoanApiResource.java",
+    "src/main/java/org/apache/fineract/security/SecurityConfig.java"
+  ],
+  "questions": [
+    "Are the loan and credit modules the same product or separate services?",
+    "Is there a GraphQL surface in addition to REST?"
+  ],
+  "risks": [
+    "Repository may be a monorepo with multiple independently deployable services",
+    "Test coverage appears low; some endpoints may be undocumented"
+  ]
+}

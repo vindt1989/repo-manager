@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "unit_id": "unit-resource-management",
+  "coherence_ok": true,
+  "utility_score": 5,
+  "retry_needed": false,
+  "issues": [
+    {
+      "issue_id": "issue-editorial-generic-01",
+      "category": "editorial",
+      "message": "Section uses generic language without adding integrator value ('accepts a request and returns a response').",
+      "evidence": "accepts a request and returns a response"
+    }
+  ]
+}

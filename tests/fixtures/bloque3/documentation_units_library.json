@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "units": [
+    {
+      "unit_id": "unit-client-initialization",
+      "name": "Client Setup & Authentication",
+      "purpose": "Initialize the SDK client with credentials and configure the connection",
+      "ready_endpoint_ids": ["sdk-client-init"],
+      "partial_endpoint_ids": [],
+      "components": ["Client", "AuthMiddleware"],
+      "flows": ["Instantiate Client → pass api_key → automatic auth injection on requests"],
+      "schemas_used": ["ClientConfig"],
+      "open_questions": [],
+      "readiness": "ready",
+      "evidence_claim_ids": ["claim-sdk-client", "claim-auth-handling"]
+    },
+    {
+      "unit_id": "unit-resource-operations",
+      "name": "Resource Operations",
+      "purpose": "List, retrieve, create, update, and delete resources with pagination handling",
+      "ready_endpoint_ids": ["sdk-resource-list", "sdk-resource-get", "sdk-resource-create", "sdk-resource-update"],
+      "partial_endpoint_ids": ["sdk-resource-delete"],
+      "components": ["ResourceManager"],
+      "flows": ["client.resources.list() → iterate pages → client.resources.get(id)"],
+      "schemas_used": ["Resource", "ResourceCreateRequest", "PagedResponse"],
+      "open_questions": ["sdk-resource-delete has no return type annotation"],
+      "readiness": "ready",
+      "evidence_claim_ids": ["claim-resource-manager"]
+    }
+  ]
+}

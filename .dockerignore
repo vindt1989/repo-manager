@@ -1,0 +1,17 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+__pycache__
+.pytest_cache
+*.pyc
+*.egg-info
+build
+dist
+vault
+graphify-out
+.DS_Store
+.claude
+semantic-frontends/java/.gradle
+semantic-frontends/java/build

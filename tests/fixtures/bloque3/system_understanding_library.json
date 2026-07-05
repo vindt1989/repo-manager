@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "repository_kind": "client_library",
+  "systems": [],
+  "components": [
+    {
+      "claim_id": "claim-sdk-client",
+      "name": "Client class",
+      "statement": "The Client class is the main entry point; requires api_key, optional base_url",
+      "status": "observed",
+      "confidence": 0.95,
+      "evidence": [
+        "src/client_sdk/__init__.py class Client: def __init__(self, api_key: str, base_url: str = DEFAULT_BASE_URL)"
+      ]
+    },
+    {
+      "claim_id": "claim-resource-manager",
+      "name": "Resource manager",
+      "statement": "ResourceManager provides list, get, create, update, delete methods with pagination",
+      "status": "observed",
+      "confidence": 0.90,
+      "evidence": [
+        "src/client_sdk/resources.py class ResourceManager: def list(...) -> PagedResponse, def get(id: str) -> Resource"
+      ]
+    },
+    {
+      "claim_id": "claim-auth-handling",
+      "name": "Auth token management",
+      "statement": "The SDK handles Bearer token injection automatically via AuthMiddleware",
+      "status": "supported",
+      "confidence": 0.88,
+      "evidence": [
+        "src/client_sdk/auth.py class AuthMiddleware: injects Authorization header on each request",
+        "tests/test_client.py test_auth_header_is_injected: asserts Authorization header present"
+      ]
+    }
+  ],
+  "public_surfaces": [
+    {
+      "claim_id": "claim-sdk-surface",
+      "name": "Python SDK",
+      "statement": "Exports 22 public symbols from src/client_sdk/__init__.py",
+      "status": "observed",
+      "confidence": 0.95,
+      "evidence": [
+        "src/client_sdk/__init__.py __all__ = [...] (22 exported symbols)"
+      ]
+    }
+  ],
+  "functional_areas": [
+    {
+      "claim_id": "claim-resource-area",
+      "name": "Resource management operations",
+      "statement": "The SDK provides CRUD and list operations on resources with automatic pagination handling",
+      "status": "observed",
+      "confidence": 0.90,
+      "evidence": [
+        "src/client_sdk/resources.py list(), get(), create(), update(), delete() methods"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "claim_id": "claim-client-flow",
+      "name": "SDK initialization and first request",
+      "statement": "Instantiate Client with api_key; AuthMiddleware injects token; call client.resources.list()",
+      "status": "supported",
+      "confidence": 0.88,
+      "evidence": [
+        "tests/test_client.py test_end_to_end_flow",
+        "src/client_sdk/__init__.py Client.__init__ wires AuthMiddleware"
+      ]
+    }
+  ],
+  "data_concepts": [],
+  "external_dependencies": [
+    {
+      "claim_id": "claim-httpx-dep",
+      "name": "httpx",
+      "statement": "Uses httpx for HTTP requests",
+      "status": "observed",
+      "confidence": 0.99,
+      "evidence": [
+        "pyproject.toml dependencies: httpx>=0.24"
+      ]
+    }
+  ],
+  "open_questions": [
+    "Does the SDK support async/await usage?",
+    "What Python versions are officially supported?"
+  ],
+  "evidence_coverage": {
+    "authentication": 0.88,
+    "resource_operations": 0.90,
+    "pagination": 0.75
+  }
+}

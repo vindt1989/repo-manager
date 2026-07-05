@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo-manager.local/contracts/semantic-summary-1.0.schema.json",
+  "title": "Repo Manager 1.0 Semantic Summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pipeline_version",
+    "status",
+    "repo_path",
+    "duration_seconds",
+    "artifacts",
+    "ingestion",
+    "metrics",
+    "process"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "pipeline_version": {"const": "1.0"},
+    "status": {"enum": ["ok", "partial", "failed"]},
+    "repo_path": {"type": "string", "minLength": 1},
+    "duration_seconds": {"type": "number", "minimum": 0},
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jsonl", "database"],
+      "properties": {
+        "jsonl": {"type": "string", "minLength": 1},
+        "database": {"type": "string", "minLength": 1}
+      }
+    },
+    "ingestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "database_path",
+        "input_path",
+        "records_read",
+        "records_stored",
+        "records_rejected",
+        "counts",
+        "resolution_counts"
+      ],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "database_path": {"type": "string", "minLength": 1},
+        "input_path": {"type": "string", "minLength": 1},
+        "records_read": {"type": "integer", "minimum": 0},
+        "records_stored": {"type": "integer", "minimum": 0},
+        "records_rejected": {"type": "integer", "minimum": 0},
+        "counts": {"$ref": "#/$defs/countMap"},
+        "resolution_counts": {"$ref": "#/$defs/countMap"}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "counts",
+        "java_files",
+        "parse_coverage",
+        "resolution_counts",
+        "resolution_coverage",
+        "symbol_resolution_counts",
+        "symbol_resolution_coverage"
+      ],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "counts": {"$ref": "#/$defs/countMap"},
+        "java_files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "parseable", "failed"],
+          "properties": {
+            "total": {"type": "integer", "minimum": 0},
+            "parseable": {"type": "integer", "minimum": 0},
+            "failed": {"type": "integer", "minimum": 0}
+          }
+        },
+        "parse_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+        "resolution_counts": {"$ref": "#/$defs/countMap"},
+        "resolution_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+        "symbol_resolution_counts": {"$ref": "#/$defs/countMap"},
+        "symbol_resolution_coverage": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["returncode", "stdout_tail", "stderr_tail"],
+      "properties": {
+        "returncode": {"type": "integer"},
+        "stdout_tail": {"type": "string"},
+        "stderr_tail": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "countMap": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    }
+  }
+}

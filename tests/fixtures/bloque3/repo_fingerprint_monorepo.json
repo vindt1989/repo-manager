@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "name": "platform-monorepo",
+    "snapshot_id": "c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4",
+    "total_files": 12840,
+    "total_bytes": 98000000,
+    "max_depth": 12
+  },
+  "languages": {"TypeScript": 8200, "JavaScript": 1400, "Python": 620, "Go": 480, "SQL": 140},
+  "frameworks": ["NestJS", "FastAPI", "gRPC", "Kafka"],
+  "modules": [
+    "services/identity",
+    "services/billing",
+    "services/notifications",
+    "services/catalog",
+    "packages/shared-types",
+    "packages/auth-middleware"
+  ],
+  "public_surfaces": [
+    {"kind": "rest_api", "count": 94, "artifact": "services/identity/openapi.yaml"},
+    {"kind": "rest_api", "count": 62, "artifact": "services/billing/openapi.yaml"},
+    {"kind": "rest_api", "count": 18, "artifact": "services/notifications/openapi.yaml"},
+    {"kind": "event", "count": 24, "artifact": "services/billing/events.yaml"}
+  ],
+  "evidence": [
+    "services/identity/openapi.yaml (94 paths)",
+    "services/billing/openapi.yaml (62 paths)",
+    "services/notifications/openapi.yaml (18 paths)",
+    "services/billing/events.yaml (24 event types)"
+  ],
+  "warnings": [
+    "Multiple services detected — slicing should respect service boundaries",
+    "Shared auth middleware in packages/auth-middleware may affect multiple services"
+  ]
+}

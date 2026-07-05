@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo-manager.local/contracts/system_understanding-1.0.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "repository_kind", "systems", "components", "public_surfaces", "functional_areas", "flows", "data_concepts", "external_dependencies", "open_questions", "evidence_coverage"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "repository_kind": {"type": "string", "minLength": 1},
+    "systems": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "components": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "public_surfaces": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "functional_areas": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "flows": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "data_concepts": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "external_dependencies": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "open_questions": {"type": "array", "items": {"type": "string"}},
+    "evidence_coverage": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}}
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim_id", "name", "statement", "status", "confidence", "evidence"],
+      "properties": {
+        "claim_id": {"type": "string", "pattern": "^claim-[a-z0-9-]+$"},
+        "name": {"type": "string", "minLength": 1},
+        "statement": {"type": "string", "minLength": 1},
+        "status": {"enum": ["observed", "supported", "hypothesis", "contradicted", "unknown"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

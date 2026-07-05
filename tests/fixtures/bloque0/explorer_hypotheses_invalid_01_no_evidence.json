@@ -1,0 +1,21 @@
+{
+  "_invalid_reason": "hypothesis and possible_products entries have empty evidence arrays — violates minItems:1 requirement",
+  "schema_version": "1.0",
+  "repository_kind": {
+    "hypothesis": "backend REST API",
+    "confidence": 0.85,
+    "evidence": []
+  },
+  "possible_products": [
+    {
+      "name": "Payment Service",
+      "confidence": 0.70,
+      "evidence": []
+    }
+  ],
+  "possible_components": [],
+  "public_surfaces": [],
+  "files_to_inspect_next": [],
+  "questions": [],
+  "risks": []
+}

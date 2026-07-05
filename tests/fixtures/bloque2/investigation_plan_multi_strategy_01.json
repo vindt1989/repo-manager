@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "iteration": 1,
+  "investigations": [
+    {
+      "investigation_id": "inv-001-auth-subgraph",
+      "strategy": "subgraph_query",
+      "question": "What classes and services does the authentication controller depend on?",
+      "targets": ["AuthController"],
+      "depth": 2,
+      "relations": ["calls", "references"]
+    },
+    {
+      "investigation_id": "inv-002-token-file",
+      "strategy": "inspect_files",
+      "question": "What is the token expiry configuration in TokenService?",
+      "targets": ["src/auth/TokenService.java"],
+      "depth": 1,
+      "relations": []
+    },
+    {
+      "investigation_id": "inv-003-auth-module",
+      "strategy": "inspect_module_boundaries",
+      "question": "What endpoints and schemas does the auth module expose?",
+      "targets": ["auth"],
+      "depth": 1,
+      "relations": []
+    },
+    {
+      "investigation_id": "inv-004-auth-tests",
+      "strategy": "find_tests",
+      "question": "What test coverage exists for the login endpoint?",
+      "targets": ["abc111def222333a"],
+      "depth": 1,
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"record_type":"summary","event":"scan_started","pipeline_version":"1.0","source_roots":["src/main/java"],"files":1}
+{"record_type":"file","source_file":"src/main/java/example/PetController.java","parse_status":"parsed","problems":[]}
+{"record_type":"symbol","symbol_id":"java:example.PetController","kind":"class","qualified_name":"example.PetController","simple_name":"PetController","source_file":"src/main/java/example/PetController.java","start_line":7,"end_line":25,"resolution":"resolved"}
+{"record_type":"annotation","owner_symbol_id":"java:example.PetController","annotation_name":"example.RequestMapping","expression":"@RequestMapping(\"/pets\")","source_file":"src/main/java/example/PetController.java","start_line":6,"end_line":6,"resolution":"resolved"}
+{"record_type":"call","caller_symbol_id":"java:example.PetController#find(long)","callee_symbol_id":"java:example.PetService.find(long)","call_name":"find","source_file":"src/main/java/example/PetController.java","start_line":15,"end_line":15,"resolution":"resolved","evidence_kind":"ast_invocation"}
+{"record_type":"type_relation","source_symbol_id":"java:example.PetController","target_symbol_id":"java:example.PetApi","target_type":"example.PetApi","relation":"implements","source_file":"src/main/java/example/PetController.java","start_line":7,"end_line":7,"resolution":"resolved"}
+{"record_type":"summary","event":"scan_completed","pipeline_version":"1.0","source_roots":["src/main/java"],"files":1,"parsed_files":1,"failed_files":0,"symbols":1,"calls":1}

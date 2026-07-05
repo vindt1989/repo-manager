@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repo Manager v1.0.0</title>
+  <script>
+    if (location.protocol === "file:") {
+      location.replace("http://127.0.0.1:8010/");
+    }
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <style>
+    @font-face{font-family:Geist;src:url("https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+    @font-face{font-family:"Geist Mono";src:url("https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+    :root{--bg:#fff;--bg-2:#fafafa;--fg:#0a0a0a;--muted:#666;--gray-1:#f2f2f2;--gray-2:#eaeaea;--gray-3:#d4d4d4;--gray-4:#8f8f8f;--blue:#0070f3;--blue-bg:#eef6ff;--green:#0a7d33;--green-bg:#eafbea;--amber:#9a6700;--amber-bg:#fff8e5;--red:#c1121f;--red-bg:#fff0f0;--purple:#6d28d9;--purple-bg:#f3f0ff;--radius:6px}
+    @media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--bg-2:#111;--fg:#ededed;--muted:#a1a1a1;--gray-1:#1a1a1a;--gray-2:#2a2a2a;--gray-3:#444;--gray-4:#888;--blue:#52a8ff;--blue-bg:#0c2948;--green:#45d483;--green-bg:#0c2b19;--amber:#f2c94c;--amber-bg:#342a0b;--red:#ff6b6b;--red-bg:#3a1414;--purple:#a78bfa;--purple-bg:#1e1333}}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:Geist,Arial,sans-serif;letter-spacing:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.mono,code,.num{font-family:"Geist Mono",monospace;font-variant-numeric:tabular-nums}
+    .shell{min-height:100vh;display:grid;grid-template-columns:230px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;border-right:1px solid var(--gray-2);background:var(--bg);padding:20px 14px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.brand-mark{width:28px;height:28px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700}.brand strong{font-size:14px}.brand small{display:block;color:var(--muted);font-size:12px}
+    .nav{display:grid;gap:3px}.nav button{height:36px;border:0;background:transparent;border-radius:var(--radius);display:flex;align-items:center;gap:10px;padding:0 10px;color:var(--muted);text-align:left}.nav button.active,.nav button:hover{background:var(--gray-1);color:var(--fg)}.nav svg{width:16px;height:16px}.sidebar-foot{margin-top:auto;padding:12px 8px;border-top:1px solid var(--gray-2);font-size:12px;color:var(--muted);display:grid;gap:8px}.health{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--gray-4)}.dot.online{background:var(--green)}.dot.running{background:var(--blue);box-shadow:0 0 0 4px var(--blue-bg)}.mode-switch{display:grid;grid-template-columns:1fr 1fr;background:var(--gray-1);padding:3px;border-radius:var(--radius)}.mode-switch button{height:30px;border:0;background:transparent;border-radius:4px;font-size:12px}.mode-switch button.active{background:var(--bg);box-shadow:0 1px 3px #0002;color:var(--fg)}
+    .main{min-width:0}.topbar{height:64px;border-bottom:1px solid var(--gray-2);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);z-index:5}.topbar h1{font-size:16px;margin:0}.top-actions{display:flex;gap:8px;align-items:center}
+    .btn{height:34px;border:1px solid var(--gray-3);background:var(--bg);border-radius:var(--radius);padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:500}.btn:hover{border-color:var(--fg)}.btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}.btn.error{color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,var(--gray-2))}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.icon{width:34px;padding:0}.btn svg{width:15px;height:15px}
+    .page{padding:28px;max-width:1500px;margin:0 auto}.view{display:none}.view.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;gap:20px}.page-head h2{font-size:24px;line-height:32px;margin:0}.page-head p{font-size:14px;color:var(--muted);margin:4px 0 0}.workspace{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:28px}.config{border-right:1px solid var(--gray-2);padding-right:28px}.section-title{font-size:13px;font-weight:600;margin:0 0 14px}.form{display:grid;gap:16px}.field{display:grid;gap:7px}.field label{font-size:13px;font-weight:500}.field-hint{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--gray-3);background:var(--bg);border-radius:var(--radius);padding:0 10px;outline:none}input,select{height:36px}textarea{min-height:92px;padding-top:9px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}.input-row{display:grid;grid-template-columns:1fr 34px;gap:7px}.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}.switch{width:36px;height:20px;border:0;border-radius:10px;background:var(--gray-3);padding:2px;transition:.15s}.switch span{display:block;width:16px;height:16px;background:#fff;border-radius:50%;transition:.15s;box-shadow:0 1px 3px #0003}.switch.on{background:var(--fg)}.switch.on span{transform:translateX(16px)}.advanced{border-top:1px solid var(--gray-2);padding-top:16px}.form-actions{display:flex;gap:8px;margin-top:4px}
+    .run-surface{min-width:0}.empty{min-height:500px;border:1px dashed var(--gray-3);display:grid;place-items:center;text-align:center;padding:40px;border-radius:var(--radius)}.empty svg{width:26px;height:26px;color:var(--muted);margin-bottom:12px}.empty strong{display:block;font-size:14px}.empty p{font-size:13px;color:var(--muted);max-width:380px;margin:6px auto 0}.run-content.hidden,.hidden{display:none!important}
+    .run-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--gray-2)}.run-title{display:flex;align-items:center;gap:10px}.run-title h3{font-size:18px;margin:0}
+    .badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;background:var(--gray-1);color:var(--muted)}.badge.ready,.badge.completed{background:var(--green-bg);color:var(--green)}.badge.running{background:var(--blue-bg);color:var(--blue);gap:6px}.badge.running:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 1.15s ease-in-out infinite}.badge.failed,.badge.cancelled,.badge.blocked,.badge.start_failed,.badge.assembly_failed,.badge.audit_blocked{background:var(--red-bg);color:var(--red)}.badge.warning,.badge.completed_with_failures,.badge.completed_with_backlog,.badge.quality_stopped,.badge.llm_incomplete,.badge.contract_review_required,.badge.interrupted{background:var(--amber-bg);color:var(--amber)}
+    .stats{display:grid;grid-template-columns:repeat(11,minmax(68px,1fr));border-bottom:1px solid var(--gray-2)}.stat{padding:18px 10px;border-right:1px solid var(--gray-2);min-width:0}.stat:last-child{border-right:0}.stat span{font-size:11px;color:var(--muted);display:block}.stat strong{font-size:18px;line-height:26px;font-weight:550;display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis}.progress-area{padding:22px 0;border-bottom:1px solid var(--gray-2)}.progress-meta{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px}.progress-track{height:6px;background:var(--gray-2);overflow:hidden}.progress-fill{height:100%;background:var(--fg);width:0;transition:.25s}.run-content.is-running .progress-fill{background:var(--blue);position:relative}.run-content.is-running .progress-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff80,transparent);animation:thinking 1.4s linear infinite}.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--gray-2);border:1px solid var(--gray-2);margin-top:16px}.phase{background:var(--bg);padding:12px;min-height:84px}.phase span{font-size:11px;color:var(--muted);font-family:"Geist Mono"}.phase strong{display:block;font-size:12px;margin-top:6px}.phase small{display:block;font-size:10px;color:var(--muted);margin-top:5px}.phase.active{background:var(--blue-bg);animation:phasePulse 1.5s ease-in-out infinite}.phase.done{background:var(--green-bg)}.phase.failed{background:var(--red-bg)}.start-error{margin-top:12px;padding:11px 12px;border:1px solid var(--red);background:var(--red-bg);color:var(--red);font-size:12px;display:none}.start-error.show{display:block}
+    /* Repo Manager panels */
+    .v22-panels{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gray-2);border:1px solid var(--gray-2);border-top:0}.v22-panel{background:var(--bg);padding:16px 18px}.v22-panel-title{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}.v22-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}.v22-m span{font-size:11px;color:var(--muted);display:block;margin-bottom:2px}.v22-m strong{font-size:15px;font-weight:550;font-family:"Geist Mono",monospace}.v22-m strong.v22-ok{color:var(--green)}.v22-m strong.v22-warn{color:var(--amber)}.v22-m strong.v22-bad{color:var(--red)}.v22-m strong.v22-purple{color:var(--purple)}
+    @keyframes pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.35)}}@keyframes thinking{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@keyframes phasePulse{0%,100%{box-shadow:inset 0 0 0 1px transparent}50%{box-shadow:inset 0 0 0 1px var(--blue)}}
+    @media(prefers-reduced-motion:reduce){.badge.running:before,.run-content.is-running .progress-fill:after,.phase.active{animation:none}}
+    .events{margin-top:20px}.event-list{border:1px solid var(--gray-2);max-height:250px;overflow:auto}.event{display:grid;grid-template-columns:80px 160px 1fr;gap:10px;padding:9px 12px;border-bottom:1px solid var(--gray-2);font-size:12px}.event:last-child{border-bottom:0}.event time,.event .kind{color:var(--muted);font-family:"Geist Mono"}.event.error{background:var(--red-bg)}.event.understanding{background:var(--purple-bg)}.event.audit{background:var(--green-bg)}
+    .tabs{display:flex;border-bottom:1px solid var(--gray-2);gap:20px;margin-bottom:18px}.tab{height:40px;border:0;background:transparent;padding:0;color:var(--muted);font-size:13px;border-bottom:2px solid transparent}.tab.active{color:var(--fg);border-bottom-color:var(--fg)}.tab-panel{display:none}.tab-panel.active{display:block}
+    table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;padding:10px;border-bottom:1px solid var(--gray-3)}td{padding:11px 10px;border-bottom:1px solid var(--gray-2);vertical-align:middle}tbody tr:hover{background:var(--bg-2)}.row-actions{display:flex;gap:6px;justify-content:flex-end}.link{border:0;background:transparent;color:var(--blue);padding:0;font-size:13px}.table-empty{padding:50px;text-align:center;color:var(--muted);font-size:13px}.failure{max-width:540px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--red)}
+    .artifact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));border-top:1px solid var(--gray-2);border-left:1px solid var(--gray-2)}.artifact{padding:14px;border-right:1px solid var(--gray-2);border-bottom:1px solid var(--gray-2);min-width:0}.artifact strong{display:block;font-family:"Geist Mono";font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.artifact span{font-size:12px;color:var(--muted)}.log-toolbar{display:flex;gap:8px;margin-bottom:12px}.log-console{background:#050505;color:#d7d7d7;border:1px solid var(--gray-3);height:calc(100vh - 190px);min-height:420px;overflow:auto;padding:12px;font:12px/1.55 "Geist Mono",monospace}.log-row{display:grid;grid-template-columns:190px 180px 1fr;gap:12px;border-bottom:1px solid #1d1d1d;padding:5px 0}.log-row .log-ts,.log-row .log-type{color:#888}.log-row.error{color:#ff8080}.toast{position:fixed;right:20px;bottom:20px;background:var(--fg);color:var(--bg);padding:11px 14px;border-radius:var(--radius);font-size:13px;box-shadow:0 10px 35px #0004;display:none;z-index:20}.toast.show{display:block}
+    @media(max-width:1100px){.shell{grid-template-columns:72px minmax(0,1fr)}.sidebar{padding:18px 10px}.brand div,.nav span,.sidebar-foot span{display:none}.brand{justify-content:center}.nav button{justify-content:center}.workspace{grid-template-columns:1fr}.config{border-right:0;border-bottom:1px solid var(--gray-2);padding:0 0 24px}.stats{grid-template-columns:repeat(3,1fr)}.phases{grid-template-columns:repeat(3,1fr)}.v22-panels{grid-template-columns:1fr}}
+    @media(max-width:700px){.shell{display:block}.sidebar{position:static;width:100%;height:56px;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--gray-2);padding:8px 12px}.nav{display:flex}.nav button{width:36px;padding:0}.sidebar-foot{display:none}.topbar{top:0;padding:0 16px}.page{padding:20px 16px}.page-head{display:block}.workspace{gap:20px}.stats{grid-template-columns:repeat(2,1fr)}.phases{grid-template-columns:1fr 1fr}.event{grid-template-columns:68px 1fr}.event .kind{display:none}.top-actions .btn span{display:none}.tabs{overflow:auto}.run-head{display:block}.run-head .row-actions{justify-content:flex-start;margin-top:12px}.v22-panels{grid-template-columns:1fr}.v22-metrics{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">R</div><div><strong>Repo Manager</strong><small>v1.0.0</small><small>@vindt1989</small></div></div>
+    <nav class="nav">
+      <button class="active" data-view="workspace" aria-label="Workspace"><i data-lucide="activity"></i><span>Workspace</span></button>
+      <button data-view="runs" aria-label="Runs"><i data-lucide="history"></i><span>Runs</span></button>
+      <button data-view="artifacts" aria-label="Artifacts"><i data-lucide="files"></i><span>Artifacts</span></button>
+      <button data-view="logs" aria-label="Logs"><i data-lucide="terminal-square"></i><span>Logs</span></button>
+    </nav>
+    <div class="sidebar-foot"><div class="health"><span id="health-dot" class="dot"></span><span id="health-label">Connecting</span></div><span id="api-origin" class="mono"></span><span>Evidence-first · v1.0.0</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><h1 id="top-title">Workspace</h1><div class="top-actions"><button id="refresh" class="btn icon" title="Refresh data" aria-label="Refresh data"><i data-lucide="refresh-cw"></i></button><button id="download" class="btn hidden" aria-label="Download Integration Guide"><i data-lucide="download"></i><span>Download Integration Guide</span></button></div></header>
+    <div class="page">
+      <section id="view-workspace" class="view active">
+        <div class="page-head"><div><h2>Documentation Run</h2><p>Evidence-first pipeline: deterministic extraction → Explorer/Analyst understanding loop → functional slicing → utility gate → LLM writing + review → audit.</p></div></div>
+        <div class="workspace">
+          <aside class="config">
+            <h3 class="section-title">Run Configuration</h3>
+            <div class="form">
+              <div class="field"><label>Execution Mode</label><div class="mode-switch"><button id="mode-user" class="active" type="button">User</button><button id="mode-advanced" type="button">Advanced</button></div><div id="mode-hint" class="field-hint">Production-safe defaults: Graphify coverage, understanding loop, utility gate, LLM writing with Reviewer, and audit.</div></div>
+              <div id="doctype-field" class="field"><label>Tipo de Documentación</label><div class="mode-switch"><button id="doc-integration" class="active" type="button">Integración</button><button id="doc-complete" type="button">Completa (E2E)</button></div><div id="doctype-hint" class="field-hint">Guía de integración: cómo integrarse con la API pública.</div></div>
+              <div class="field"><label for="repo-path">Repository Path</label><div class="input-row"><input id="repo-path" class="mono" placeholder="/path/to/repository"><button id="check-repo" class="btn icon" title="Check repository"><i data-lucide="folder-search"></i></button></div></div>
+              <div class="field"><label for="vertical">Business Vertical</label><select id="vertical"><option value="fintech_lending">Fintech / Lending</option><option value="generic">Generic API</option><option value="insurance">Insurance</option><option value="retail">Retail</option><option value="healthcare">Healthcare</option></select></div>
+              <div class="field"><label for="writing">Tone, Voice, and Structure</label><textarea id="writing">Professional integration guide. Clear, concise, implementation-focused. Explain only evidence present in the context pack.</textarea></div>
+              <div id="advanced-options" class="advanced hidden">
+                <div class="switch-row"><div><strong>LLM Writing</strong><div class="field-hint">Analysis-only runs cannot be published.</div></div><button id="run-llm" class="switch on" aria-label="Toggle LLM writing"><span></span></button></div>
+                <div class="switch-row" style="margin-top:12px"><div><strong>Reviewer</strong><div class="field-hint">Post-writing coherence + utility check per section.</div></div><button id="enable-reviewer" class="switch on" aria-label="Toggle Reviewer"><span></span></button></div>
+                <div class="field" style="margin-top:14px"><label for="model">LiteLLM Model</label><input id="model" class="mono" placeholder="Uses configured writer model"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><div class="field"><label for="max-tokens">Output Tokens</label><input id="max-tokens" type="number" value="3200" min="500" max="4000"></div><div class="field"><label for="timeout">Timeout (s)</label><input id="timeout" type="number" value="240" min="30" max="900"></div></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><div class="field"><label for="understanding-iterations">Understanding Iterations</label><input id="understanding-iterations" type="number" value="3" min="1" max="8"></div><div class="field"><label for="readiness-threshold">Readiness Threshold</label><input id="readiness-threshold" type="number" value="0.65" min="0.3" max="1" step="0.05"></div></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><div class="field"><label for="utility-threshold">Utility Threshold</label><input id="utility-threshold" type="number" value="6" min="1" max="10"></div><div class="field"><label for="llm-retries">LLM Retries</label><input id="llm-retries" type="number" value="1" min="0" max="2"></div></div>
+                <div class="field" style="margin-top:14px"><label for="graph">Graph Provider</label><select id="graph"><option value="hybrid">Hybrid + Graphify</option><option value="internal">Internal only</option></select></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><div class="field"><label for="graph-coverage">Min Graph Coverage</label><input id="graph-coverage" type="number" value="0.9" min="0" max="1" step="0.05"></div><div class="field"><label for="slicing-attempts">Slicing Attempts</label><input id="slicing-attempts" type="number" value="2" min="1" max="4"></div></div>
+                <div class="field" style="margin-top:14px"><label for="llm-budget">Token Budget</label><input id="llm-budget" type="number" value="500000" min="50000" max="1000000" step="50000"><div class="field-hint">Stops LLM writing when reached; remaining slices to backlog.</div></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><div class="field"><label for="continue-budget">Resume Tokens</label><input id="continue-budget" type="number" value="200000" min="25000" max="500000" step="25000"></div><div class="field"><label for="continue-calls">Resume Calls</label><input id="continue-calls" type="number" value="75" min="10" max="200" step="5"></div></div>
+              </div>
+              <div class="form-actions"><button id="start" class="btn primary"><i data-lucide="play"></i>Start New Run</button><button id="cancel" class="btn error" disabled><i data-lucide="square"></i>Cancel</button></div>
+              <div id="start-error" class="start-error" role="alert"></div>
+            </div>
+          </aside>
+          <section class="run-surface">
+            <div id="run-empty" class="empty"><div><i data-lucide="scan-search"></i><strong>No run selected</strong><p>Start a new run or select one from the Runs view to inspect its deterministic artifacts, understanding state, and section results.</p></div></div>
+            <div id="run-content" class="run-content hidden">
+              <div class="run-head"><div><div class="run-title"><h3 id="run-name">Repository</h3><span id="run-status" class="badge">Unknown</span><span id="run-doctype" class="badge hidden"></span></div><div id="run-id" class="field-hint mono"></div><div id="run-note" class="field-hint"></div></div><div class="row-actions"><button id="retry" class="btn hidden"><i data-lucide="rotate-ccw"></i>Resume LLM Writing</button><button id="open-markdown" class="btn"><i data-lucide="file-text"></i>Open Markdown</button><button id="open-portal" class="btn"><i data-lucide="external-link"></i>Open Portal</button></div></div>
+              <!-- Stats bar: 11 columns for Repo Manager -->
+              <div class="stats">
+                <div class="stat"><span>Files</span><strong id="m-files" class="num">—</strong></div>
+                <div class="stat"><span>Endpoints</span><strong id="m-endpoints" class="num">—</strong></div>
+                <div class="stat"><span>Published</span><strong id="m-ready" class="num">—</strong></div>
+                <div class="stat"><span>Degraded</span><strong id="m-degraded" class="num">—</strong></div>
+                <div class="stat"><span>Graph Coverage</span><strong id="m-graph" class="num">—</strong></div>
+                <div class="stat"><span>Readiness</span><strong id="m-readiness" class="num">—</strong></div>
+                <div class="stat"><span>Units</span><strong id="m-units" class="num">—</strong></div>
+                <div class="stat"><span>LLM Complete</span><strong id="m-complete" class="num">—</strong></div>
+                <div class="stat"><span>LLM Failed</span><strong id="m-failed" class="num">—</strong></div>
+                <div class="stat"><span>Avg Utility</span><strong id="m-avg-utility" class="num">—</strong></div>
+                <div class="stat"><span>LLM Tokens</span><strong id="m-tokens" class="num">—</strong></div>
+              </div>
+              <!-- Progress + phases -->
+              <div class="progress-area">
+                <div class="progress-meta"><span id="progress-label">Waiting</span><strong id="progress-value" class="num">0%</strong></div>
+                <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+                <div id="phases" class="phases"></div>
+              </div>
+              <!-- Repo Manager detail panels -->
+              <div id="v22-panels" class="v22-panels hidden">
+                <div class="v22-panel">
+                  <div class="v22-panel-title">Understanding Loop</div>
+                  <div class="v22-metrics">
+                    <div class="v22-m"><span>Readiness</span><strong id="v22-readiness" class="num">—</strong></div>
+                    <div class="v22-m"><span>Claims (factual / total)</span><strong id="v22-claims" class="num">—</strong></div>
+                    <div class="v22-m"><span>Open Questions</span><strong id="v22-open-q" class="num">—</strong></div>
+                    <div class="v22-m"><span>Units Proposed</span><strong id="v22-units" class="num">—</strong></div>
+                  </div>
+                </div>
+                <div class="v22-panel">
+                  <div class="v22-panel-title">Utility Gate + Writer</div>
+                  <div class="v22-metrics">
+                    <div class="v22-m"><span>Avg Utility Score</span><strong id="v22-avg-util" class="num">—</strong></div>
+                    <div class="v22-m"><span>Pass Rate (≥ threshold)</span><strong id="v22-util-pct" class="num">—</strong></div>
+                    <div class="v22-m"><span>Degraded Sections</span><strong id="v22-deg" class="num">—</strong></div>
+                    <div class="v22-m"><span>Coherence Fails</span><strong id="v22-coh-fails" class="num">—</strong></div>
+                    <div class="v22-m"><span>Gate Deferred</span><strong id="v22-deferred" class="num">—</strong></div>
+                  </div>
+                </div>
+                <div class="v22-panel">
+                  <div class="v22-panel-title">Audit</div>
+                  <div class="v22-metrics">
+                    <div class="v22-m"><span>Health</span><strong id="v22-audit-health">—</strong></div>
+                    <div class="v22-m"><span>Utility Threshold</span><strong id="v22-threshold">—</strong></div>
+                    <div class="v22-m"><span>Blockers</span><strong id="v22-blockers" class="num">—</strong></div>
+                    <div class="v22-m"><span>Warnings</span><strong id="v22-warnings" class="num">—</strong></div>
+                  </div>
+                </div>
+              </div>
+              <div class="events"><h3 class="section-title">Live Events</h3><div id="event-list" class="event-list"></div></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="view-runs" class="view">
+        <div class="page-head"><div><h2>Runs</h2><p>All executions in the configured local vault.</p></div></div>
+        <div class="tabs"><button class="tab active" data-tab="history">History</button><button class="tab" data-tab="slices">Sections</button></div>
+        <div id="tab-history" class="tab-panel active"><table><thead><tr><th>Repository</th><th>Status</th><th>Published</th><th>LLM</th><th>Audit</th><th>Updated</th><th></th></tr></thead><tbody id="runs-body"></tbody></table></div>
+        <div id="tab-slices" class="tab-panel"><table><thead><tr><th>Section</th><th>Status</th><th>Failure</th><th></th></tr></thead><tbody id="slices-body"></tbody></table></div>
+      </section>
+      <section id="view-artifacts" class="view">
+        <div class="page-head"><div><h2>Artifacts</h2><p>Source-of-truth outputs for the selected run.</p></div></div>
+        <div id="artifact-grid" class="artifact-grid"></div>
+      </section>
+      <section id="view-logs" class="view">
+        <div class="page-head"><div><h2>Logs</h2><p>Complete execution trace persisted by the backend.</p></div></div>
+        <div class="log-toolbar"><input id="log-filter" placeholder="Filter by phase, slice, understanding, error…"><button id="refresh-logs" class="btn"><i data-lucide="refresh-cw"></i>Refresh</button><button id="download-logs" class="btn"><i data-lucide="download"></i>Download JSONL</button><button id="download-bundle" class="btn"><i data-lucide="archive"></i>Download Run Bundle</button></div>
+        <div id="log-console" class="log-console"><div class="table-empty">Select a run to inspect logs.</div></div>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+  const state={runs:[],selected:null,events:[],logs:[],source:null,runLlm:true,enableReviewer:true,active:false,mode:"user",docType:"integration",apiOnline:false};
+  const $=id=>document.getElementById(id);
+
+  // Repo Manager pipeline phases
+  const phases=[
+    ["indexing","Index","Python Indexer"],
+    ["technical_extraction","Extract","Python Extractors"],
+    ["structural_graph","Graph","Python + Graphify"],
+    ["contract_matrix","Contract","Publication Gate"],
+    ["understanding","Understand","Explorer + Analyst"],
+    ["functional_slicing","Slice","Analyst Slicing"],
+    ["utility_gate","Gate","Utility Gate"],
+    ["llm","Write","LiteLLM + Reviewer"],
+    ["assembly","Assemble","Portal Renderer"],
+    ["complete","Audit","Audit + Quality Gate"]
+  ];
+  const phaseIndex=name=>Math.max(0,phases.findIndex(p=>p[0]===name));
+
+  function init(){lucide.createIcons();$("api-origin").textContent=location.host||"unknown origin";bind();setMode("user");setDocType("integration");renderPhases();connect();health();loadRuns();setInterval(()=>{health();if(state.selected)loadRun(state.selected.run_id,false)},5000)}
+
+  function bind(){
+    document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+    document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+    $("mode-user").onclick=()=>setMode("user");$("mode-advanced").onclick=()=>setMode("advanced");
+    $("doc-integration").onclick=()=>setDocType("integration");$("doc-complete").onclick=()=>setDocType("complete");
+    $("run-llm").onclick=()=>{state.runLlm=!state.runLlm;$("run-llm").classList.toggle("on",state.runLlm)};
+    $("enable-reviewer").onclick=()=>{state.enableReviewer=!state.enableReviewer;$("enable-reviewer").classList.toggle("on",state.enableReviewer)};
+    $("start").onclick=startRun;$("cancel").onclick=cancelRun;$("refresh").onclick=()=>{loadRuns();if(state.selected)loadRun(state.selected.run_id)};
+    $("retry").onclick=retryFailed;$("download").onclick=()=>state.selected&&window.open(`/api/runs/${state.selected.run_id}/download`);
+    $("open-markdown").onclick=()=>{if(!state.selected)return;const dt=state.selected.documentation_type||(state.selected.config&&state.selected.config.documentation_type)||"integration";const f=dt==="complete"?"end-to-end-guide.md":"integration-guide.md";window.open(`/api/runs/${state.selected.run_id}/artifacts/public_docs/${f}`)};
+    $("open-portal").onclick=()=>state.selected&&window.open(`/api/runs/${state.selected.run_id}/artifacts/public_docs/index.html`);
+    $("check-repo").onclick=()=>toast("Repository path will be validated when the run starts.");
+    $("refresh-logs").onclick=loadLogs;$("log-filter").oninput=renderLogs;$("download-logs").onclick=()=>state.selected&&window.open(`/api/runs/${state.selected.run_id}/artifacts/run-log.jsonl?download=1`);$("download-bundle").onclick=()=>state.selected&&window.open(`/api/runs/${state.selected.run_id}/download-bundle`);
+  }
+
+  function setMode(mode){state.mode=mode;$("mode-user").classList.toggle("active",mode==="user");$("mode-advanced").classList.toggle("active",mode==="advanced");$("advanced-options").classList.toggle("hidden",mode!=="advanced");$("doctype-field").classList.toggle("hidden",mode!=="user");$("mode-hint").textContent=mode==="user"?"Production-safe defaults: Graphify coverage, understanding loop, utility gate, LLM writing with Reviewer, and audit.":"Advanced overrides are intended for diagnostics; reduced assurance can block publication."}
+  function setDocType(type){state.docType=type;$("doc-integration").classList.toggle("active",type==="integration");$("doc-complete").classList.toggle("active",type==="complete");$("doctype-hint").textContent=type==="integration"?"Guía de integración: cómo integrarse con la API pública.":"Documentación completa (E2E): explica el funcionamiento de la aplicación de punta a punta."}
+  function showView(name){document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===`view-${name}`));$("top-title").textContent=name[0].toUpperCase()+name.slice(1);if(name==="logs")loadLogs()}
+  function showTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.id===`tab-${name}`))}
+
+  async function health(){const url=new URL("/health",location.href).href;try{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),3000);const r=await fetch(url,{cache:"no-store",signal:controller.signal});clearTimeout(timer);if(!r.ok)throw Error(`HTTP ${r.status}`);state.apiOnline=true;$("health-dot").className="dot online";$("health-label").textContent="v1.0.0 API Online";$("health-label").title=url;return true}catch(e){state.apiOnline=false;$("health-dot").className="dot";$("health-label").textContent="API Offline";$("health-label").title=`${url} · ${e.message||"connection failed"}`;return false}}
+
+  function config(){return{mode:state.mode,documentation_type:state.mode==="user"?state.docType:"integration",repo_path:$("repo-path").value.trim(),vertical:$("vertical").value,run_llm:state.runLlm,semantic:true,enable_reviewer:state.enableReviewer,writing_instructions:$("writing").value.trim(),model:$("model").value.trim(),max_tokens:+$("max-tokens").value,timeout_seconds:+$("timeout").value,temperature:0,graph_provider:$("graph").value,graphify_min_coverage:+$("graph-coverage").value,llm_retries:+$("llm-retries").value,llm_token_budget:+$("llm-budget").value,llm_additional_token_budget:+$("continue-budget").value,llm_additional_calls:+$("continue-calls").value,understanding_max_iterations:+$("understanding-iterations").value,understanding_readiness_threshold:+$("readiness-threshold").value,utility_threshold:+$("utility-threshold").value,slicing_max_attempts:+$("slicing-attempts").value}}
+
+  async function startRun(){const c=config();if(!c.repo_path)return toast("Repository path is required.");$("start-error").classList.remove("show");$("start").disabled=true;const online=await health();if(!online){return startFailed(`Cannot reach ${new URL("/health",location.href).href}. Open the UI from the running server and try again.`)}try{const r=await fetch("/api/runs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c)});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||`API rejected the run with HTTP ${r.status}`);if(!d.run_id)throw Error("API accepted the request without returning a run ID.");resetLive(d.run_id);state.active=true;buttons();await loadRun(d.run_id,false);toast("Run accepted. Indexing started.")}catch(e){startFailed(e.message||"The run could not be started.")}}
+
+  function startFailed(message){state.active=false;state.selected=null;buttons();$("run-empty").classList.add("hidden");$("run-content").classList.remove("hidden");$("run-content").classList.remove("is-running");$("run-name").textContent="Run Not Started";$("run-id").textContent=message;$("run-status").textContent="Failed to Start";$("run-status").className="badge start_failed";$("open-portal").classList.add("hidden");$("download").classList.add("hidden");$("retry").classList.add("hidden");$("v22-panels").classList.add("hidden");$("start-error").textContent=message;$("start-error").classList.add("show");state.events=[{type:"client_start_failed",error:message,ts:new Date().toISOString()}];renderEvents();setProgress("not started",0,10);toast(message);return false}
+
+  async function cancelRun(){const r=await fetch("/api/runs/cancel",{method:"POST"});const d=await r.json();toast(d.cancelled?"Cancellation requested.":"No active run.")}
+
+  async function retryFailed(){if(!state.selected)return;state.active=true;buttons();const r=await fetch(`/api/runs/${state.selected.run_id}/retry-failed`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(config())});const d=await r.json();if(!r.ok){state.active=false;buttons();return toast(d.error)}toast(`Resuming ${d.slice_ids.length} slices · +${n(d.additional_token_budget)} tokens · +${n(d.additional_calls)} calls.`)}
+
+  function connect(){if(state.source)state.source.close();state.source=new EventSource("/api/events");state.source.onopen=()=>health();state.source.onerror=()=>{state.apiOnline=false;$("health-dot").className="dot";$("health-label").textContent="API Reconnecting"};state.source.onmessage=e=>{const x=JSON.parse(e.data);if(x.type==="heartbeat")return;state.events.unshift(x);state.events=state.events.slice(0,150);renderEvents();handleEvent(x)}}
+
+  function handleEvent(e){
+    if(e.run_id&&!state.selected){setTimeout(loadRuns,300)}
+    // Deterministic phases
+    if(e.type==="phase"){setProgress(e.name,phaseIndex(e.name)+1,10)}
+    if(e.type.startsWith("graphify_"))setProgress(`Graphify · ${e.chunk_id||e.scope||e.type}`,3,10);
+    if(e.type==="deterministic_complete"){loadRuns();setProgress("contract_matrix",4,10)}
+    // Repo Manager phases
+    if(e.type==="understanding_started")setProgress("understanding",5,10);
+    if(e.type==="understanding_completed"){setProgress("functional_slicing",6,10);if(state.selected)loadRun(state.selected.run_id,false)}
+    if(e.type==="functional_slicing_completed"){setProgress("utility_gate",7,10);if(state.selected)loadRun(state.selected.run_id,false)}
+    if(e.type==="llm_started")setProgress("llm",8,10);
+    if(e.type==="slice_started")setProgress(`Writing · ${e.slice_id}`,8+(e.index/e.total),10);
+    if(e.type==="slice_retry_adjusted")setProgress(`Retry ${e.slice_id} · ${e.reason}`,8,10);
+    if(["llm_budget_stopped","llm_quality_stopped"].includes(e.type))setProgress("LLM budget stopped",8,10);
+    if(["slice_completed","slice_failed"].includes(e.type)&&state.selected)loadRun(state.selected.run_id,false);
+    if(["run_completed","run_stopped","run_failed","run_cancelled","run_blocked"].includes(e.type)){state.active=false;buttons();loadRuns();if(state.selected)loadRun(state.selected.run_id)}
+  }
+
+  async function loadRuns(){const r=await fetch("/api/runs");const d=await r.json();state.runs=d.runs||[];renderRuns();const active=state.runs.find(x=>x.status==="running");state.active=!!active;buttons();if(active){if(!state.selected||state.selected.run_id!==active.run_id)selectRun(active)}else if(!state.selected&&state.runs[0])selectRun(state.runs[0])}
+  async function loadRun(id,show=true){const r=await fetch(`/api/runs/${id}`);if(!r.ok)return;state.selected=await r.json();renderSelected();loadLogs();if(show)showView("workspace")}
+  function selectRun(run){loadRun(run.run_id)}
+
+  function renderSelected(){
+    const r=state.selected;
+    if(!r)return;
+    $("run-empty").classList.add("hidden");
+    $("run-content").classList.remove("hidden");
+    $("run-content").classList.toggle("is-running",r.status==="running");
+    $("start-error").classList.remove("show");
+    $("run-name").textContent=r.repo_name;
+    $("run-id").textContent=r.run_id;
+    $("run-note").textContent=
+      r.status==="contract_review_required"?"Contract evidence is insufficient for publication.":
+      r.status==="audit_blocked"?"Audit found blockers — coherence failures or duplicate endpoints detected.":
+      r.status==="interrupted"?"Run was interrupted before completion. Check logs for last known stage.":
+      r.status==="assembly_failed"?"The final document failed independent validation.":
+      r.status==="llm_incomplete"?"LLM sections remain failed or pending.":
+      r.stop_reason==="call_budget"?`Call limit reached: ${n(r.metrics.llm_calls)} / ${n(r.metrics.llm_call_budget)}.`:
+      r.stop_reason==="token_budget"?`Token limit reached: ${n(r.metrics.llm_tokens)} / ${n(r.metrics.llm_token_budget)}.`:"";
+    $("run-status").textContent=label(r.status);
+    $("run-status").className=`badge ${r.status}`;
+    const docType=r.documentation_type||(r.config&&r.config.documentation_type)||"integration";
+    const isComplete=docType==="complete";
+    $("run-doctype").textContent=isComplete?"End-to-End":"Integración";
+    $("run-doctype").className="badge";
+    $("download").querySelector("span").textContent=isComplete?"Download E2E Guide":"Download Integration Guide";
+    // Stats bar
+    const v=r.v22||{};
+    $("m-files").textContent=n(r.metrics.files_indexed);
+    $("m-endpoints").textContent=n(r.metrics.endpoints_detected);
+    $("m-ready").textContent=n(r.metrics.public_ready);
+    $("m-degraded").textContent=v.degraded_sections!=null?n(v.degraded_sections):n(r.metrics.public_degraded);
+    $("m-graph").textContent=`${Math.round((r.metrics.graphify_coverage||0)*100)}%`;
+    $("m-readiness").textContent=v.understanding_readiness!=null?`${Math.round(v.understanding_readiness*100)}%`:"—";
+    $("m-units").textContent=v.units_count!=null?n(v.units_count):n(r.metrics.slices||0);
+    $("m-complete").textContent=n(r.metrics.llm_completed);
+    $("m-failed").textContent=n(r.metrics.llm_failed);
+    $("m-avg-utility").textContent=v.avg_utility_score!=null?`${v.avg_utility_score}/10`:"—";
+    $("m-tokens").textContent=n(r.metrics.llm_tokens);
+    // Actions
+    $("retry").classList.toggle("hidden",!(r.metrics.llm_failed||r.metrics.llm_pending));
+    $("open-portal").classList.toggle("hidden",!r.production_ready);
+    $("open-markdown").classList.toggle("hidden",!r.production_ready);
+    $("download").classList.toggle("hidden",!r.production_ready);
+    // Repo Manager panels
+    renderV22Panels(r);
+    renderSlices();
+    renderArtifacts();
+    // Progress
+    const stagePhaseMap={understanding:4,functional_slicing:5,utility_gate:6,llm:7,assembly:8,complete:9,assembly_failed:8};
+    const idx=stagePhaseMap[r.stage]!=null?stagePhaseMap[r.stage]:phaseIndex(r.stage);
+    setProgress(r.stage,idx+1,10);
+    if(["blocked","assembly_failed","audit_blocked"].includes(r.status)){
+      const failedPhase=r.stage==="complete"?"audit":r.stage;
+      const el=document.querySelector(`[data-phase="${failedPhase}"]`);
+      if(el)el.classList.add("failed");
+    }
+  }
+
+  function renderV22Panels(r){
+    const v=r.v22;
+    const panels=$("v22-panels");
+    if(!v){panels.classList.add("hidden");return}
+    panels.classList.remove("hidden");
+    // Understanding
+    const readiness=v.understanding_readiness;
+    $("v22-readiness").textContent=readiness!=null?`${Math.round(readiness*100)}%`:"—";
+    $("v22-readiness").className=readiness!=null?(readiness>=0.65?"num v22-ok":"num v22-warn"):"num";
+    const cf=v.understanding_claims_factual,ct=v.understanding_claims_total;
+    $("v22-claims").textContent=ct?`${cf} / ${ct}`:"—";
+    $("v22-open-q").textContent=n(v.understanding_open_questions||0);
+    $("v22-units").textContent=v.units_count!=null?n(v.units_count):"—";
+    // Gate + Writer
+    const avgU=v.avg_utility_score;
+    $("v22-avg-util").textContent=avgU!=null?`${avgU} / 10`:"—";
+    $("v22-avg-util").className=avgU!=null?(avgU>=6?"num v22-ok":avgU>=4?"num v22-warn":"num v22-bad"):"num";
+    const pct=v.pct_utility_gte_threshold;
+    $("v22-util-pct").textContent=pct!=null?`${pct}%`:"—";
+    $("v22-util-pct").className=pct!=null?(pct>=80?"num v22-ok":pct>=60?"num v22-warn":"num v22-bad"):"num";
+    $("v22-deg").textContent=n(v.degraded_sections||0);
+    $("v22-coh-fails").textContent=n(v.coherence_fails||0);
+    $("v22-coh-fails").className=v.coherence_fails>0?"num v22-bad":"num";
+    $("v22-deferred").textContent=n(v.llm_deferred||0);
+    // Audit
+    const health=v.audit_health||null;
+    const healthEl=$("v22-audit-health");
+    healthEl.textContent=health?label(health):"—";
+    healthEl.className=health==="ok"?"v22-ok":health==="warnings"?"v22-warn":health==="blocked"?"v22-bad":"";
+    const thr=v.utility_threshold_passed;
+    $("v22-threshold").textContent=thr==null?"—":thr?"✓ Pass":"✗ Fail";
+    $("v22-threshold").className=thr==null?"":thr?"v22-ok":"v22-bad";
+    $("v22-blockers").textContent=n(v.audit_blockers||0);
+    $("v22-blockers").className=v.audit_blockers>0?"num v22-bad":"num";
+    $("v22-warnings").textContent=n(v.audit_warnings||0);
+    $("v22-warnings").className=v.audit_warnings>0?"num v22-warn":"num";
+  }
+
+  function renderRuns(){
+    const b=$("runs-body");
+    if(!state.runs.length){b.innerHTML='<tr><td colspan="7" class="table-empty">No runs yet.</td></tr>';return}
+    b.innerHTML=state.runs.map(r=>{
+      const v=r.v22||{};
+      const auditHealth=v.audit_health?`<span class="badge ${v.audit_health==="ok"?"completed":v.audit_health==="blocked"?"failed":"warning"}">${label(v.audit_health)}</span>`:"—";
+      const docType=r.documentation_type||(r.config&&r.config.documentation_type)||"integration";
+      const docBadge=`<span class="badge">${docType==="complete"?"End-to-End":"Integración"}</span>`;
+      return`<tr><td><strong>${esc(r.repo_name)}</strong> ${docBadge}<div class="field-hint mono">${esc(r.run_id)}</div></td><td><span class="badge ${r.status}">${label(r.status)}</span></td><td class="num">${n(r.metrics.public_ready)}</td><td class="num">${n(r.metrics.llm_completed)} / ${n(r.metrics.llm_failed)}</td><td>${auditHealth}</td><td>${date(r.updated_at)}</td><td><div class="row-actions"><button class="link" onclick="loadRun('${r.run_id}')">Inspect</button></div></td></tr>`;
+    }).join("")
+  }
+
+  function renderSlices(){const b=$("slices-body"),r=state.selected;if(!r){b.innerHTML='<tr><td colspan="4" class="table-empty">Select a run.</td></tr>';return}const rows=[...(r.completed_slices||[]).map(x=>({id:x,status:"completed",error:""})),...(r.failed_slices||[]).map(x=>({id:x.slice_id,status:"failed",error:x.error||""}))];b.innerHTML=rows.length?rows.map(x=>`<tr><td class="mono">${esc(x.id)}</td><td><span class="badge ${x.status}">${label(x.status)}</span></td><td class="failure" title="${esc(x.error)}">${esc(shortError(x.error))}</td><td>${x.status==="completed"?`<button class="link" onclick="openArtifact('public_docs/sections/${encodeURIComponent(x.id)}.md')">Open</button>`:""}</td></tr>`).join(""):'<tr><td colspan="4" class="table-empty">No LLM section results yet.</td></tr>'}
+  function renderArtifacts(){const g=$("artifact-grid"),r=state.selected;if(!r){g.innerHTML='<div class="table-empty">Select a run.</div>';return}g.innerHTML=r.artifacts.map(a=>`<button class="artifact" onclick="openArtifact('${encodeURI(a.path)}')" style="text-align:left;background:var(--bg);color:var(--fg)"><strong>${esc(a.path)}</strong><span>${bytes(a.size_bytes)} · ${esc(a.kind)}</span></button>`).join("")}
+  async function loadLogs(){if(!state.selected)return;const r=await fetch(`/api/runs/${state.selected.run_id}/logs?limit=10000`);if(!r.ok)return;state.logs=(await r.json()).logs||[];renderLogs()}
+  function renderLogs(){const c=$("log-console");if(!state.selected){c.innerHTML='<div class="table-empty">Select a run to inspect logs.</div>';return}const q=$("log-filter").value.toLowerCase();const rows=state.logs.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));c.innerHTML=rows.length?rows.map(x=>`<div class="log-row ${String(x.type||"").includes("failed")||x.error?"error":""}"><span class="log-ts">${esc(x.ts||"")}</span><span class="log-type">${esc(x.type||"event")}</span><span>${esc(logText(x))}</span></div>`).join(""):'<div class="table-empty">No matching log entries.</div>'}
+  function logText(x){const copy={...x};delete copy.ts;delete copy.type;return JSON.stringify(copy)}
+  function openArtifact(path){if(state.selected)window.open(`/api/runs/${state.selected.run_id}/artifacts/${path}`)}
+
+  function renderEvents(){
+    const list=$("event-list");
+    const UNDERSTANDING_TYPES=new Set(["understanding_started","understanding_completed","functional_slicing_completed","explorer_hypotheses","analyst_update"]);
+    const AUDIT_TYPES=new Set(["run_completed","run_stopped"]);
+    list.innerHTML=state.events.length?state.events.map(e=>{
+      const cls=e.type.includes("failed")?"error":UNDERSTANDING_TYPES.has(e.type)?"understanding":AUDIT_TYPES.has(e.type)?"audit":"";
+      return`<div class="event ${cls}"><time>${new Date(e.ts).toLocaleTimeString()}</time><span class="kind">${esc(e.type)}</span><span>${esc(eventText(e))}</span></div>`;
+    }).join(""):'<div class="table-empty">Waiting for events.</div>'
+  }
+
+  function eventText(e){
+    if(e.type==="phase")return`Phase: ${e.name}`;
+    if(e.type==="understanding_started")return`Understanding loop started`;
+    if(e.type==="understanding_completed")return`Readiness: ${e.readiness!=null?Math.round(e.readiness*100)+"%" :"?"} · stop: ${e.stop_reason||"threshold reached"}`;
+    if(e.type==="functional_slicing_completed")return`Slicing: ${e.unit_count||"?"} units · ${e.status||""}`;
+    if(e.type==="slice_started")return`${e.index}/${e.total} · ${e.slice_id}`;
+    if(e.type==="slice_completed")return`${e.slice_id} written`;
+    if(e.type==="slice_failed")return`${e.slice_id} failed`;
+    if(e.type==="slice_retry_adjusted")return`${e.slice_id} adjusted · ${e.reason}`;
+    if(e.type==="llm_budget_stopped")return e.reason==="call_budget"?`${n(e.calls)} / ${n(e.call_budget)} calls`:`${n(e.tokens_used)} / ${n(e.token_budget)} tokens`;
+    if(e.type==="run_completed")return`${e.completed||0} written · ${e.failed||0} failed · ${e.pending||0} pending`;
+    return e.error||e.reason||e.name||e.type
+  }
+
+  function renderPhases(){$("phases").innerHTML=phases.map((p,i)=>`<div class="phase" data-phase="${p[0]}"><span>${String(i+1).padStart(2,"0")}</span><strong>${p[1]}</strong><small>${p[2]}</small></div>`).join("")}
+  function setProgress(name,current,total){const pct=Math.max(0,Math.min(100,Math.round(current/total*100)));$("progress-label").textContent=name.replaceAll("_"," ");$("progress-value").textContent=`${pct}%`;$("progress-fill").style.width=`${pct}%`;const idx=Math.floor(current)-1;document.querySelectorAll(".phase").forEach((p,i)=>{p.classList.toggle("done",i<idx);p.classList.toggle("active",i===idx)})}
+  function resetLive(runId){state.selected=null;state.events=[];state.logs=[];$("run-empty").classList.add("hidden");$("run-content").classList.remove("hidden");$("run-content").classList.add("is-running");$("v22-panels").classList.add("hidden");$("run-name").textContent="Preparing Run";$("run-id").textContent=runId;$("run-status").textContent="Running";$("run-status").className="badge running";["m-files","m-endpoints","m-ready","m-degraded","m-graph","m-readiness","m-units","m-complete","m-failed","m-avg-utility","m-tokens"].forEach(id=>$(id).textContent="—");renderEvents();renderLogs();setProgress("accepted",.2,10)}
+  function buttons(){$("start").disabled=state.active;$("cancel").disabled=!state.active}
+  function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3200)}
+  function label(s){return String(s||"unknown").replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase())}function n(v){return new Intl.NumberFormat().format(v||0)}function date(v){return v?new Date(v).toLocaleString():"—"}function bytes(v){if(v<1024)return`${v} B`;if(v<1048576)return`${(v/1024).toFixed(1)} KB`;return`${(v/1048576).toFixed(1)} MB`}function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function shortError(v){if(!v)return"—";return v.length>100?v.slice(0,100)+"…":v}
+  init();
+</script>
+</body>
+</html>

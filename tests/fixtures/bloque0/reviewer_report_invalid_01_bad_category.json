@@ -1,0 +1,16 @@
+{
+  "_invalid_reason": "issue category 'hallucination' is not in the allowed enum [contractual, functional, editorial]",
+  "schema_version": "1.0",
+  "unit_id": "unit-loan-lifecycle",
+  "coherence_ok": false,
+  "utility_score": 3,
+  "issues": [
+    {
+      "issue_id": "issue-001",
+      "category": "hallucination",
+      "severity": "error",
+      "message": "Writer invented a non-existent endpoint"
+    }
+  ],
+  "retry_needed": true
+}

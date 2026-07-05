@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "unit_id": "unit-webhooks",
+  "coherence_ok": false,
+  "utility_score": 3,
+  "retry_needed": false,
+  "issues": [
+    {
+      "issue_id": "issue-coherence-01",
+      "category": "functional",
+      "message": "Section claims the system 'manages all event delivery and notification routing' but the only available claim (claim-hypo-only-01) is a hypothesis with 0.25 confidence. This is presented as an established fact.",
+      "evidence": "manages all event delivery and notification routing"
+    },
+    {
+      "issue_id": "issue-editorial-01",
+      "category": "editorial",
+      "message": "No error codes explained. Integrators need to know what 4xx responses to handle.",
+      "evidence": "Status table only has 200"
+    }
+  ]
+}

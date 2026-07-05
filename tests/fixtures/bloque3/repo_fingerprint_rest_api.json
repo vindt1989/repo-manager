@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "name": "backend-service",
+    "snapshot_id": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2",
+    "total_files": 842,
+    "total_bytes": 5120000,
+    "max_depth": 8
+  },
+  "languages": {"Java": 620, "SQL": 42, "YAML": 30, "XML": 28},
+  "frameworks": ["Spring Boot", "JPA"],
+  "modules": ["auth", "user", "resource", "webhook"],
+  "public_surfaces": [
+    {"kind": "rest_api", "count": 38, "artifact": "openapi.yaml"}
+  ],
+  "evidence": [
+    "openapi.yaml (38 paths)",
+    "src/main/java/com/example/auth/AuthController.java",
+    "src/main/java/com/example/resource/ResourceController.java",
+    "src/test/java/AuthControllerTest.java (12 test methods)"
+  ],
+  "warnings": []
+}

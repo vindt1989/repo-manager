@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo-manager.local/contracts/investigation_plan-1.0.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "iteration", "investigations"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "iteration": {"type": "integer", "minimum": 1},
+    "investigations": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["investigation_id", "question", "strategy", "targets"],
+        "properties": {
+          "investigation_id": {"type": "string", "pattern": "^inv-[a-z0-9-]+$"},
+          "question": {"type": "string", "minLength": 1},
+          "strategy": {"enum": ["subgraph_query", "inspect_files", "inspect_module_boundaries", "compare_modules", "find_tests"]},
+          "targets": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 20, "uniqueItems": true},
+          "depth": {"type": "integer", "minimum": 1, "maximum": 4},
+          "relations": {"type": "array", "items": {"enum": ["calls", "references", "imports", "inherits", "implements", "contains", "method", "tested_by", "uses_schema"]}, "uniqueItems": true}
+        }
+      }
+    }
+  }
+}

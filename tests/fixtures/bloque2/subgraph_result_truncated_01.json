@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "investigation_id": "inv-003-payment-graph",
+  "query": {
+    "strategy": "subgraph_query",
+    "targets": ["PaymentService"],
+    "depth": 4,
+    "relations": ["calls", "uses", "extends", "implements"]
+  },
+  "nodes": [
+    {"id": "PaymentService", "type": "class"},
+    {"id": "PaymentRepository", "type": "class"},
+    {"id": "TransactionService", "type": "class"},
+    {"id": "FraudDetector", "type": "class"},
+    {"id": "NotificationService", "type": "class"},
+    {"id": "AuditLogger", "type": "class"},
+    {"id": "POST /api/v1/payments", "type": "endpoint", "endpoint_id": "pay001"},
+    {"id": "POST /api/v1/payments/{id}/capture", "type": "endpoint", "endpoint_id": "pay002"},
+    {"id": "POST /api/v1/payments/{id}/refund", "type": "endpoint", "endpoint_id": "pay003"},
+    {"id": "GET /api/v1/payments/{id}", "type": "endpoint", "endpoint_id": "pay004"}
+  ],
+  "links": [
+    {"source": "PaymentService", "target": "PaymentRepository", "relation": "calls"},
+    {"source": "PaymentService", "target": "FraudDetector", "relation": "calls"},
+    {"source": "PaymentService", "target": "NotificationService", "relation": "calls"},
+    {"source": "PaymentService", "target": "AuditLogger", "relation": "calls"},
+    {"source": "POST /api/v1/payments", "target": "PaymentService", "relation": "handled_by"}
+  ],
+  "truncated": true,
+  "warnings": ["Graph truncated at 500 nodes; 342 additional nodes not shown"]
+}

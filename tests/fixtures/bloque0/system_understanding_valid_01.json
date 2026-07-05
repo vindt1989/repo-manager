@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "repository_kind": "backend REST API — Apache Fineract core banking platform",
+  "systems": [],
+  "components": [
+    {
+      "claim_id": "claim-loan-lifecycle",
+      "name": "Loan Management",
+      "statement": "Manages the full lifecycle of loans: creation, approval, disbursement, repayment, and closure",
+      "status": "supported",
+      "confidence": 0.84,
+      "evidence": [
+        "api_inventory.json:loans — 23 endpoints extracted",
+        "fineract-loan/LoanApiResource.java:42 — @RestController with @RequestMapping('/loans')",
+        "test_evidence.json — LoanApiResourceTest covers create, approve, disburse"
+      ]
+    },
+    {
+      "claim_id": "claim-auth-jwt",
+      "name": "Authentication",
+      "statement": "Uses JWT Bearer tokens for API authentication, issued via POST /api/v1/authentication",
+      "status": "observed",
+      "confidence": 0.92,
+      "evidence": [
+        "openapi.json securitySchemes.bearerAuth — type: http, scheme: bearer, bearerFormat: JWT",
+        "SecurityConfig.java:15 — JwtAuthenticationFilter registered"
+      ]
+    },
+    {
+      "claim_id": "claim-savings-hypothesis",
+      "name": "Savings Accounts",
+      "statement": "May manage savings account lifecycle in addition to loans",
+      "status": "hypothesis",
+      "confidence": 0.45,
+      "evidence": [
+        "api_inventory.json — 8 endpoints with /savings prefix detected"
+      ]
+    }
+  ],
+  "public_surfaces": [
+    {
+      "claim_id": "claim-rest-api",
+      "name": "REST API",
+      "statement": "Exposes a REST API documented via OpenAPI 3.0 at /fineract.yaml",
+      "status": "observed",
+      "confidence": 0.98,
+      "evidence": [
+        "openapi.json found at src/main/resources/openapi.json",
+        "SpringDocAutoConfiguration detected in pom.xml"
+      ]
+    }
+  ],
+  "functional_areas": [],
+  "flows": [
+    {
+      "claim_id": "claim-loan-flow",
+      "name": "Loan Origination Flow",
+      "statement": "Integrators create → approve → disburse loans in sequence; each step requires the prior step to be completed",
+      "status": "supported",
+      "confidence": 0.78,
+      "evidence": [
+        "LoanApiResourceTest.java:testFullCycle — sequential calls to create, approve, disburse",
+        "openapi.json loan state machine diagram in x-lifecycle extension"
+      ]
+    }
+  ],
+  "data_concepts": [],
+  "external_dependencies": [],
+  "open_questions": [
+    "Are loan and credit modules independently deployable or always co-deployed?"
+  ],
+  "evidence_coverage": {
+    "loans": 0.84,
+    "authentication": 0.92,
+    "savings": 0.45
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "investigation_id": "inv-001-auth-dependencies",
+  "query": {
+    "strategy": "subgraph_query",
+    "targets": ["AuthController"],
+    "depth": 2,
+    "relations": ["calls", "references"]
+  },
+  "nodes": [
+    {"id": "AuthController", "type": "class", "file": "src/auth/AuthController.java", "line": 14},
+    {"id": "TokenService", "type": "class", "file": "src/auth/TokenService.java", "line": 8},
+    {"id": "UserRepository", "type": "class", "file": "src/user/UserRepository.java", "line": 5},
+    {"id": "JwtUtils", "type": "class", "file": "src/auth/JwtUtils.java", "line": 3},
+    {"id": "POST /api/v1/auth/login", "type": "endpoint", "endpoint_id": "abc111def222333a"},
+    {"id": "POST /api/v1/auth/refresh", "type": "endpoint", "endpoint_id": "abc111def222333b"},
+    {"id": "POST /api/v1/auth/logout", "type": "endpoint", "endpoint_id": "abc111def222333c"}
+  ],
+  "links": [
+    {"source": "AuthController", "target": "TokenService", "relation": "calls"},
+    {"source": "AuthController", "target": "UserRepository", "relation": "calls"},
+    {"source": "TokenService", "target": "JwtUtils", "relation": "uses"},
+    {"source": "POST /api/v1/auth/login", "target": "AuthController", "relation": "handled_by"},
+    {"source": "POST /api/v1/auth/refresh", "target": "AuthController", "relation": "handled_by"},
+    {"source": "POST /api/v1/auth/logout", "target": "AuthController", "relation": "handled_by"}
+  ],
+  "truncated": false,
+  "warnings": []
+}

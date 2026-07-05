@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "repository_kind": "rest_api_server",
+  "systems": [],
+  "components": [
+    {
+      "claim_id": "claim-hypo-only-01",
+      "name": "Webhook delivery",
+      "statement": "The system might deliver webhook events",
+      "status": "hypothesis",
+      "confidence": 0.25,
+      "evidence": ["api_inventory.json: no webhook controller found"]
+    },
+    {
+      "claim_id": "claim-hypo-only-02",
+      "name": "Batch processing",
+      "statement": "Batch endpoints may exist based on naming",
+      "status": "hypothesis",
+      "confidence": 0.20,
+      "evidence": ["api_inventory.json: /batch path pattern suspected"]
+    },
+    {
+      "claim_id": "claim-hypo-only-03",
+      "name": "Admin dashboard",
+      "statement": "An admin section may be present",
+      "status": "hypothesis",
+      "confidence": 0.15,
+      "evidence": ["api_inventory.json: /admin prefix in routes"]
+    }
+  ],
+  "public_surfaces": [],
+  "functional_areas": [],
+  "flows": [],
+  "data_concepts": [],
+  "external_dependencies": [],
+  "open_questions": [
+    "Does the webhook system have retry logic?",
+    "Is there a rate limit on batch endpoints?",
+    "Does admin require a separate API key?",
+    "Are webhook payloads signed?",
+    "What is the maximum batch size?",
+    "Is there a test environment for webhooks?",
+    "Does the system support idempotent webhook delivery?",
+    "Is the admin section documented internally?",
+    "Are batch jobs synchronous or async?",
+    "Does admin expose user data directly?",
+    "Is there a separate webhook endpoint per event type?"
+  ],
+  "evidence_coverage": {
+    "auth": 0.1,
+    "resources": 0.2,
+    "webhooks": 0.05
+  }
+}

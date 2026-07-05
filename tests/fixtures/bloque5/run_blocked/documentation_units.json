@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "units": [
+    {
+      "unit_id": "unit-webhooks",
+      "name": "Webhook Management",
+      "purpose": "Document webhook registration and delivery",
+      "components": ["webhook-service"],
+      "flows": [],
+      "ready_endpoint_ids": ["webhook-ep-01"],
+      "partial_endpoint_ids": [],
+      "schemas_used": [],
+      "open_questions": ["Is there retry logic?", "Are payloads signed?"],
+      "readiness": "ready",
+      "evidence_claim_ids": ["claim-hypo-only-01"]
+    },
+    {
+      "unit_id": "unit-batch",
+      "name": "Batch Processing",
+      "purpose": "Document batch operation endpoints",
+      "components": ["batch-service"],
+      "flows": [],
+      "ready_endpoint_ids": ["batch-ep-01", "webhook-ep-01"],
+      "partial_endpoint_ids": [],
+      "schemas_used": [],
+      "open_questions": [],
+      "readiness": "ready",
+      "evidence_claim_ids": ["claim-hypo-only-02"]
+    }
+  ]
+}

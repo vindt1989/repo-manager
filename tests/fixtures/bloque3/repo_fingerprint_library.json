@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "name": "client-sdk-python",
+    "snapshot_id": "b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3",
+    "total_files": 214,
+    "total_bytes": 890000,
+    "max_depth": 5
+  },
+  "languages": {"Python": 196, "Makefile": 8, "YAML": 6, "Markdown": 4},
+  "frameworks": ["httpx", "pydantic"],
+  "modules": ["auth", "resources", "pagination", "exceptions"],
+  "public_surfaces": [
+    {"kind": "sdk", "count": 22, "artifact": "src/client_sdk/__init__.py"}
+  ],
+  "evidence": [
+    "src/client_sdk/__init__.py (22 exported symbols)",
+    "src/client_sdk/resources.py",
+    "src/client_sdk/auth.py",
+    "tests/test_client.py (34 test methods)"
+  ],
+  "warnings": ["No REST endpoints detected — this is a client library"]
+}

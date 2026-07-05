@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "units": [
+    {
+      "unit_id": "unit-authentication",
+      "name": "Authentication & Session Management",
+      "purpose": "Enable integrators to authenticate users and manage access tokens via Bearer JWT",
+      "ready_endpoint_ids": ["abc111def222333a", "abc111def222333b", "abc111def222333c"],
+      "partial_endpoint_ids": [],
+      "components": ["AuthController", "TokenService"],
+      "flows": ["Login → receive token → refresh token → logout"],
+      "schemas_used": ["LoginRequest", "TokenResponse"],
+      "open_questions": [],
+      "readiness": "ready",
+      "evidence_claim_ids": ["claim-auth-controller"]
+    },
+    {
+      "unit_id": "unit-resource-management",
+      "name": "Resource CRUD",
+      "purpose": "Create, read, update, and delete resources with full pagination support",
+      "ready_endpoint_ids": ["res001get", "res002post", "res003put", "res004delete"],
+      "partial_endpoint_ids": ["res005patch"],
+      "components": ["ResourceController", "ResourceRepository"],
+      "flows": ["List with pagination → get by ID → create → update → delete"],
+      "schemas_used": ["ResourceRequest", "ResourceResponse", "PagedResourceResponse"],
+      "open_questions": ["PATCH endpoint res005patch is missing response schema"],
+      "readiness": "ready",
+      "evidence_claim_ids": ["claim-resource-crud"]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo-manager.local/contracts/analyst_checkpoint-1.0.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "iteration", "decision", "documentation_readiness", "reasons", "next_actions"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "iteration": {"type": "integer", "minimum": 1},
+    "decision": {"enum": ["continue_analysis", "ready", "max_iterations", "budget_exhausted"]},
+    "documentation_readiness": {"type": "number", "minimum": 0, "maximum": 1},
+    "reasons": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "next_actions": {"type": "array", "maxItems": 20, "items": {"type": "object", "required": ["action", "target"], "properties": {"action": {"enum": ["subgraph_query", "inspect_files", "inspect_module_boundaries", "compare_modules", "find_tests"]}, "target": {"type": "string"}, "depth": {"type": "integer", "minimum": 1, "maximum": 4}}, "additionalProperties": false}}
+  }
+}

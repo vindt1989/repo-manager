@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "unit_id": "unit-batch",
+  "coherence_ok": true,
+  "utility_score": 4,
+  "retry_needed": false,
+  "issues": [
+    {
+      "issue_id": "issue-editorial-batch-01",
+      "category": "editorial",
+      "message": "Description is too generic ('processes batch requests'). Does not explain what kind of batch, typical payload size, or whether the job is sync or async.",
+      "evidence": "The batch system processes batch requests."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "repository_kind": {
+    "hypothesis": "SDK library — no server process",
+    "confidence": 0.60,
+    "evidence": ["package.json has no server script", "index.ts exports public functions only", "no express or fastify dependency"]
+  },
+  "possible_products": [],
+  "possible_components": [
+    {
+      "name": "HTTP Client Wrapper",
+      "confidence": 0.55,
+      "evidence": ["src/client.ts imports axios", "types/index.d.ts exports ClientConfig"]
+    }
+  ],
+  "public_surfaces": [
+    {
+      "name": "TypeScript SDK",
+      "confidence": 0.60,
+      "evidence": ["types/index.d.ts", "package.json main field points to dist/index.js"]
+    }
+  ],
+  "files_to_inspect_next": [
+    "src/client.ts",
+    "types/index.d.ts",
+    "README.md"
+  ],
+  "questions": [
+    "Is this SDK a wrapper around a specific API or a general-purpose HTTP client?",
+    "Are there any server-side components not visible in the root?"
+  ],
+  "risks": [
+    "Low confidence — may not be an SDK; further inspection needed"
+  ]
+}

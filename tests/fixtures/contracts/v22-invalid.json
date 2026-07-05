@@ -1,0 +1,10 @@
+{
+  "repo_fingerprint": {"schema_version": "2.1"},
+  "explorer_hypotheses": {"schema_version": "1.0", "repository_kind": {"hypothesis": "x", "confidence": 2, "evidence": []}},
+  "investigation_plan": {"schema_version": "1.0", "iteration": 0, "investigations": []},
+  "subgraph_result": {"schema_version": "1.0", "investigation_id": "x", "query": {}, "nodes": [], "links": [], "truncated": "no", "warnings": []},
+  "system_understanding": {"schema_version": "1.0", "repository_kind": ""},
+  "analyst_checkpoint": {"schema_version": "1.0", "iteration": 1, "decision": "guess", "documentation_readiness": 3, "reasons": [], "next_actions": []},
+  "documentation_units": {"schema_version": "1.0", "units": [{"unit_id": "items"}]},
+  "reviewer_report": {"schema_version": "1.0", "unit_id": "items", "coherence_ok": true, "utility_score": 12, "issues": [], "retry_needed": false}
+}

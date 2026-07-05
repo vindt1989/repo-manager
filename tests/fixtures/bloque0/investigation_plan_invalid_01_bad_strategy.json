@@ -1,0 +1,14 @@
+{
+  "_invalid_reason": "strategy 'execute_code' is not in the allowed catalog",
+  "schema_version": "1.0",
+  "iteration": 1,
+  "investigations": [
+    {
+      "investigation_id": "inv-run-tests",
+      "question": "What do the integration tests verify?",
+      "strategy": "execute_code",
+      "targets": ["./gradlew test"],
+      "depth": 1
+    }
+  ]
+}

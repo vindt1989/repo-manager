@@ -1,0 +1,12 @@
+{
+  "_invalid_reason": "missing required field schema_version; also missing questions and risks",
+  "repository_kind": {
+    "hypothesis": "backend REST API",
+    "confidence": 0.85,
+    "evidence": ["pom.xml detected"]
+  },
+  "possible_products": [],
+  "possible_components": [],
+  "public_surfaces": [],
+  "files_to_inspect_next": []
+}

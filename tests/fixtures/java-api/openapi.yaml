@@ -1,0 +1,41 @@
+openapi: 3.0.0
+info:
+  title: Fixture YAML API
+  version: 1.0.0
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    VetsResponse:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+        total:
+          type: integer
+paths:
+  /api/vets:
+    get:
+      operationId: listVets
+      summary: List vets
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VetsResponse'
+        '401':
+          description: Unauthorized

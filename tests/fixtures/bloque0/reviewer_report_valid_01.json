@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "unit_id": "unit-loan-lifecycle",
+  "coherence_ok": true,
+  "utility_score": 8,
+  "issues": [
+    {
+      "issue_id": "issue-editorial-001",
+      "category": "editorial",
+      "severity": "warning",
+      "message": "The introduction section repeats the endpoint table verbatim without adding functional context",
+      "evidence": ["Section intro: 'POST /api/v1/loans creates a loan. GET /api/v1/loans/{loanId} retrieves a loan.'"]
+    }
+  ],
+  "retry_needed": false
+}

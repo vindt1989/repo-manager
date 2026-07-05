@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import ipaddress
 import shutil
 import tempfile
 from pathlib import Path
@@ -19,7 +20,11 @@ def create_app(*, vault_dir: Path | None = None) -> Flask:
 
     @app.before_request
     def local_requests_only():
-        if request.remote_addr not in {"127.0.0.1", "::1"}:
+        if _request_allowed(request.remote_addr):
+            return
+        if env_value("REPO_MANAGER_ALLOW_PRIVATE_CLIENTS", "0") == "1" and _private_client(request.remote_addr):
+            return
+        else:
             abort(403)
 
     @app.get("/")
@@ -146,6 +151,20 @@ def create_app(*, vault_dir: Path | None = None) -> Flask:
 
 
 app = create_app()
+
+
+def _request_allowed(remote_addr: str | None) -> bool:
+    return remote_addr in {"127.0.0.1", "::1"}
+
+
+def _private_client(remote_addr: str | None) -> bool:
+    if not remote_addr:
+        return False
+    try:
+        address = ipaddress.ip_address(remote_addr)
+    except ValueError:
+        return False
+    return address.is_private or address.is_loopback
 
 
 def main() -> None:

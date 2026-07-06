@@ -1,9 +1,10 @@
 # Repo Manager
 
-Repo Manager generates evidence-first public API documentation from local repositories.
-It analyzes source code and OpenAPI files without executing the target repository,
-builds deterministic contract artifacts, and uses an LLM only after evidence is
-available.
+Repo Manager tackles one of the most expensive pain points in software teams:
+keeping technical documentation accurate for both external integrators and
+internal engineers. It analyzes local repositories without executing the target
+code, builds evidence-first contract artifacts, and uses an LLM only after
+traceable evidence is available.
 
 Author: @vindt1989  
 Version: 1.0.0
@@ -101,6 +102,11 @@ Required for semantic Java extraction:
 
 See [INSTALL.md](INSTALL.md) for clean-machine setup, packaging smoke tests, and
 Java frontend build instructions.
+
+## Documentation
+
+See [docs/SELF_ANALYSIS.md](docs/SELF_ANALYSIS.md) for a self-analysis generated
+by running Repo Manager against this repository.
 
 ## Safety
 
